@@ -1,0 +1,44 @@
+// =============================================
+// CHIYORIA ホームページの更新用ファイル
+// 変更するときは、このファイルの中身だけ編集すればOK！
+// =============================================
+
+window.siteData = {
+  profile: {
+    name: "ちよりあ",
+    catch: "全肯定オレンジ担当！ちよりあです",
+    bio: [
+      "コイキング好き高身長アイドル🐟",
+      "岩手のご当地アイドルグループ「じゃじゃめんこ」オレンジ担当🧡",
+      "170cm",
+      "岩手で踊ってみた",
+      "応援してくれたら嬉しいです🧡"
+    ]
+  },
+
+  socials: [
+    { name: "X", symbol: "𝕏", note: "日々のつぶやき", url: "https://x.com/chiyoria_" },
+    { name: "Instagram", symbol: "◎", note: "写真・お知らせ", url: "https://www.instagram.com/chiyoria_/" },
+    { name: "TikTok", symbol: "♪", note: "動画・踊ってみた", url: "https://www.tiktok.com/@chiyoria_" },
+    { name: "YouTube", symbol: "▶", note: "動画はこちら", url: "https://www.youtube.com/@chiyoria0x0" }
+  ],
+
+  // 出演予定を追加するときは、{ } のまとまりをコピーして増やしてください。
+  // url にはイベント告知のX投稿などを入れます。未定の項目は空欄でもOK。
+  schedule: [],
+
+  // PICK UP POST に表示する投稿URL
+  pickupPostUrl: "https://x.com/jajamenk0/status/2045041599751815335",
+
+  // TikTokおすすめ動画。タイトル・URLを差し替えるだけでOK。
+  tiktokVideos: [
+    { title: "TikTok VIDEO 01", url: "https://vt.tiktok.com/ZSsck3suG/" },
+    { title: "TikTok VIDEO 02", url: "https://vt.tiktok.com/ZSscko4Ce/" },
+    { title: "TikTok VIDEO 03", url: "https://vt.tiktok.com/ZSscBUsfY/" }
+  ],
+
+  // YouTubeはURLからサムネイルを自動取得します。
+  youtubeVideos: [
+    { title: "YouTube Shorts", url: "https://youtube.com/shorts/kAIEnmzf6Kg" }
+  ]
+};
