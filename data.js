@@ -30,7 +30,7 @@ window.siteData = {
       date: "2026年12月18日（金）",
       event: "じゃじゃ☆Night vol.9",
       time: "OPEN 20:00 ／ START 20:30",
-      venue: "Be One Box",
+      venue: "盛岡Be One Box",
       price: "1,600円（1ドリンク付き）",
       note: "ご予約はDMまたはTIGETにて受付中❣",
       url: "https://tiget.net/events/539508"
@@ -43,9 +43,9 @@ window.siteData = {
   // TikTokおすすめ動画。タイトル・URLを差し替えるだけでOK。
   // サムネイル表示には動画の通常URL（www.tiktok.com/@.../video/数字）が必要です。
   tiktokVideos: [
-    { title: "TikTok VIDEO 01", url: "https://vt.tiktok.com/ZSsck3suG/" },
-    { title: "TikTok VIDEO 02", url: "https://vt.tiktok.com/ZSscko4Ce/" },
-    { title: "TikTok VIDEO 03", url: "https://vt.tiktok.com/ZSscBUsfY/" }
+    { title: "じゃじゃめんこ TikTok 01", url: "https://www.tiktok.com/@jajamenk0/video/7629699002769870101" },
+    { title: "じゃじゃめんこ TikTok 02", url: "https://www.tiktok.com/@jajamenk0/video/7644914223008730389" },
+    { title: "じゃじゃめんこ TikTok 03", url: "https://www.tiktok.com/@jajamenk0/video/7693150499868085524" }
   ],
 
   // YouTubeはURLからサムネイルを自動取得します。

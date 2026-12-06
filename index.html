@@ -67,6 +67,9 @@
     .video-info{padding:11px 13px 13px}
     .video-info strong{display:block;font-size:.88rem}
     .video-info small{color:var(--muted);font-size:.72rem}
+    .tiktok-card{overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 7px 18px rgba(155,93,42,.06);padding:10px;display:flex;flex-direction:column;align-items:center}
+    .tiktok-player{display:block;width:100%;max-width:325px;aspect-ratio:9/16;height:auto;border:0;border-radius:14px;background:#fff0df}
+    .tiktok-card .video-info{width:100%;text-align:center}
     .youtube-card{max-width:520px;margin:0 auto}
     footer{text-align:center;padding:35px 0 28px;color:#ad9585;font-size:.72rem;letter-spacing:.08em}
     .footer-heart{color:var(--orange)}
@@ -111,7 +114,7 @@
       <section class="section" id="latest">
         <div class="section-head"><span class="en">LATEST UPDATE</span><h2>ちよりあの最新ポスト</h2></div>
         <div class="card"><p class="post-note">Xでの最近の投稿が表示されます。</p>
-          <div class="x-embed"><a class="twitter-timeline" data-height="520" data-chrome="noheader nofooter" data-theme="light" href="https://x.com/chiyoria_">ちよりあのポスト</a></div><p class="post-note" style="margin-top:12px"><a href="https://x.com/chiyoria_" target="_blank" rel="noopener noreferrer" style="color:#d96b20;font-weight:800">Xで最新ポストを見る ↗</a></p>
+          <div class="x-embed"><a class="twitter-timeline" data-height="520" data-tweet-limit="3" data-chrome="noheader nofooter" data-theme="light" data-dnt="true" href="https://twitter.com/chiyoria_">ちよりあのポスト</a></div><p class="post-note" style="margin-top:12px"><a href="https://x.com/chiyoria_" target="_blank" rel="noopener noreferrer" style="color:#d96b20;font-weight:800">Xで最新ポストを見る ↗</a></p>
         </div>
       </section>
 
@@ -174,9 +177,22 @@
         <div class="video-info"><strong>${escapeHTML(video.title)}</strong><small>${type === "youtube" ? "YouTubeで見る ↗" : "TikTokで見る ↗"}</small></div>
       </a>`;
     }
-    $("tiktok-grid").innerHTML = (data.tiktokVideos || []).map(v => videoCard(v, "tiktok")).join("");
+    function tiktokId(url) {
+      try {
+        const u = new URL(url);
+        const match = u.pathname.match(/\/video\/(\d+)/);
+        return match ? match[1] : null;
+      } catch { return null; }
+    }
+    function tiktokEmbedCard(video) {
+      const id = tiktokId(video.url);
+      if (!id) return `<a class="video-card" href="${escapeHTML(video.url)}" target="_blank" rel="noopener noreferrer"><div class="video-info"><strong>${escapeHTML(video.title)}</strong><small>TikTokで見る ↗</small></div></a>`;
+      const playerUrl = `https://www.tiktok.com/player/v1/${id}?description=1&music_info=1`;
+      return `<article class="tiktok-card"><iframe class="tiktok-player" src="${playerUrl}" title="${escapeHTML(video.title)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="video-info"><strong>${escapeHTML(video.title)}</strong><small><a href="${escapeHTML(video.url)}" target="_blank" rel="noopener noreferrer">TikTokで見る ↗</a></small></div></article>`;
+    }
+    $("tiktok-grid").innerHTML = (data.tiktokVideos || []).map(tiktokEmbedCard).join("");
     $("youtube-grid").innerHTML = (data.youtubeVideos || []).map(v => videoCard(v, "youtube")).join("");
   </script>
-  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8" onload="if(window.twttr && window.twttr.widgets){window.twttr.widgets.load();}"></script>
 </body>
 </html>
