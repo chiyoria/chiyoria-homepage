@@ -3,7 +3,7 @@ CHIYORIA ホームページ（更新しやすい版）
 ■ ファイル構成
 - index.html：ホームページのデザイン・表示部分
 - data.js：プロフィール、SNS、出演予定、投稿URL、おすすめ動画の管理用
-- assets/profile-photo.jpeg：プロフィール写真
+- profile-photo.jpeg：プロフィール写真
 
 ■ 更新するときに触るファイル
 基本的には data.js だけ編集すればOKです。index.htmlはデザインを変更したいとき以外、触らなくて大丈夫です。

@@ -25,12 +25,23 @@ window.siteData = {
 
   // 出演予定を追加するときは、{ } のまとまりをコピーして増やしてください。
   // url にはイベント告知のX投稿などを入れます。未定の項目は空欄でもOK。
-  schedule: [],
+  schedule: [
+    {
+      date: "2026年12月18日（金）",
+      event: "じゃじゃ☆Night vol.9",
+      time: "OPEN 20:00 ／ START 20:30",
+      venue: "Be One Box",
+      price: "1,600円（1ドリンク付き）",
+      note: "ご予約はDMまたはTIGETにて受付中❣",
+      url: "https://tiget.net/events/539508"
+    }
+  ],
 
   // PICK UP POST に表示する投稿URL
   pickupPostUrl: "https://x.com/jajamenk0/status/2045041599751815335",
 
   // TikTokおすすめ動画。タイトル・URLを差し替えるだけでOK。
+  // サムネイル表示には動画の通常URL（www.tiktok.com/@.../video/数字）が必要です。
   tiktokVideos: [
     { title: "TikTok VIDEO 01", url: "https://vt.tiktok.com/ZSsck3suG/" },
     { title: "TikTok VIDEO 02", url: "https://vt.tiktok.com/ZSscko4Ce/" },

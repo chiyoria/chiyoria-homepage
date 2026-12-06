@@ -55,7 +55,7 @@
     .schedule-item{padding:17px 18px;border:1px solid #f2ddc9;border-radius:18px;background:linear-gradient(145deg,#fff,#fff7ee)}
     .schedule-date{font-weight:900;color:var(--orange-deep);font-size:1.08rem}
     .schedule-title{font-weight:800;font-size:1rem;margin:2px 0}
-    .schedule-meta{color:#80695a;font-size:.86rem}
+    .schedule-meta{color:#80695a;font-size:.86rem}.schedule-extra{margin-top:7px;color:#80695a;font-size:.82rem}.schedule-link{padding:7px 13px;border-radius:999px;background:#fff0df}
     .schedule-link{display:inline-block;margin-top:8px;color:var(--orange-deep);font-size:.82rem;font-weight:800}
     .empty-schedule{text-align:center;padding:20px 12px;color:var(--muted)}
     .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -85,7 +85,7 @@
     <main>
       <section class="hero" id="profile">
         <div class="ribbon">WELCOME TO MY PAGE</div>
-        <div class="avatar-wrap"><img class="avatar" src="assets/profile-photo.jpeg" alt="ちよりあのプロフィール写真"></div>
+        <div class="avatar-wrap"><img class="avatar" src="profile-photo.jpeg" alt="ちよりあのプロフィール写真"></div>
         <h1 id="name"></h1><p class="name-en">CHIYORIA</p>
         <p class="catch" id="catch"></p><p class="bio" id="bio"></p>
       </section>
@@ -104,14 +104,14 @@
         <div class="section-head"><span class="en">PLEASE CHECK!</span><h2>PICK UP POST</h2></div>
         <div class="card">
           <p class="post-note">じゃじゃめんこ公式アカウントからの紹介投稿</p>
-          <div class="x-embed" id="pickup-embed"></div>
+          <div class="x-embed" id="pickup-embed"></div><p class="post-note" style="margin-top:12px"><a href="https://x.com/jajamenk0/status/2045041599751815335" target="_blank" rel="noopener noreferrer" style="color:#d96b20;font-weight:800">Xで投稿を見る ↗</a></p>
         </div>
       </section>
 
       <section class="section" id="latest">
         <div class="section-head"><span class="en">LATEST UPDATE</span><h2>ちよりあの最新ポスト</h2></div>
         <div class="card"><p class="post-note">Xでの最近の投稿が表示されます。</p>
-          <div class="x-embed"><a class="twitter-timeline" data-height="520" data-chrome="noheader nofooter" data-theme="light" href="https://twitter.com/chiyoria_">ちよりあのポスト</a></div>
+          <div class="x-embed"><a class="twitter-timeline" data-height="520" data-chrome="noheader nofooter" data-theme="light" href="https://x.com/chiyoria_">ちよりあのポスト</a></div><p class="post-note" style="margin-top:12px"><a href="https://x.com/chiyoria_" target="_blank" rel="noopener noreferrer" style="color:#d96b20;font-weight:800">Xで最新ポストを見る ↗</a></p>
         </div>
       </section>
 
@@ -149,7 +149,9 @@
         <div class="schedule-date">${escapeHTML(item.date)}</div>
         <div class="schedule-title">${escapeHTML(item.event)}</div>
         <div class="schedule-meta">${item.time ? escapeHTML(item.time) + " ／ " : ""}${escapeHTML(item.venue)}</div>
-        ${item.url ? `<a class="schedule-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">告知・詳細はこちら ↗</a>` : ""}
+        ${item.price ? `<div class="schedule-extra">${escapeHTML(item.price)}</div>` : ""}
+        ${item.note ? `<div class="schedule-extra">${escapeHTML(item.note)}</div>` : ""}
+        ${item.url ? `<a class="schedule-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">チケット・詳細はこちら ↗</a>` : ""}
       </article>`).join("") : `<div class="empty-schedule">次の出演情報は決まり次第お知らせします♡<br><small>最新情報はXをチェックしてね！</small></div>`;
 
     const pickup = data.pickupPostUrl;
