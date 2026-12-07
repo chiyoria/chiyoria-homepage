@@ -28,7 +28,17 @@
     .hero{position:relative;overflow:hidden;text-align:center;padding:48px 24px 42px;margin:10px 0 30px;border:1px solid rgba(242,138,53,.18);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,241,225,.92));box-shadow:var(--shadow)}
     .hero:before,.hero:after{content:"✦";position:absolute;color:#f6bd78;opacity:.8;font-size:2rem;animation:twinkle 3.2s ease-in-out infinite}
     .hero:before{top:28px;left:8%}.hero:after{right:9%;bottom:34px;color:#efb2b8;animation-delay:1.1s}
-    .ribbon{display:inline-block;margin-bottom:20px;padding:6px 22px;border-radius:999px;background:#fff0df;color:var(--orange-deep);font-size:.78rem;font-weight:800;letter-spacing:.12em}
+    .ribbon{display:inline-block;margin-bottom:20px;padding:6px 22px;border-radius:999px;background:#fff0df;color:var(--orange-deep);font-size:.78rem;font-weight:800;letter-spacing:.12em;transform-origin:50% 0;animation:ribbonSway 4.8s ease-in-out infinite}
+    /* ふわっと浮かぶハートと追加のきらきら */
+    .hero-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .hero-decor span{position:absolute;display:block;user-select:none}
+    .hero-decor .sparkle{color:#f4bd76;font-size:1.1rem;animation:twinkle 3.4s ease-in-out infinite}
+    .hero-decor .sparkle.s1{top:22%;left:12%;animation-delay:.4s}
+    .hero-decor .sparkle.s2{top:63%;right:11%;font-size:.85rem;color:#eeb2b5;animation-delay:1.5s}
+    .hero-decor .sparkle.s3{bottom:13%;left:22%;font-size:.75rem;animation-delay:2.1s}
+    .hero-decor .float-heart{bottom:-28px;color:#efa6a6;font-size:1.1rem;opacity:0;animation:heartFloat 7s ease-in infinite}
+    .hero-decor .float-heart.h1{left:18%;animation-delay:.2s}
+    .hero-decor .float-heart.h2{left:76%;font-size:.85rem;animation-delay:3.4s}
     .ribbon:before,.ribbon:after{content:"♡";color:#e9a4a0;padding:0 8px}
     .avatar-wrap{position:relative;width:174px;height:174px;margin:0 auto 18px}
     .avatar-wrap:before{content:"";position:absolute;inset:-9px;border:3px dotted #f2b36f;border-radius:50%;transform:rotate(-12deg)}
@@ -93,6 +103,8 @@
     footer{text-align:center;padding:35px 0 28px;color:#ad9585;font-size:.72rem;letter-spacing:.08em}
     .footer-heart{color:var(--orange)}
     @keyframes twinkle{0%,100%{transform:scale(.85) rotate(0);opacity:.55}50%{transform:scale(1.18) rotate(18deg);opacity:1}}
+    @keyframes ribbonSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+    @keyframes heartFloat{0%{transform:translateY(0) rotate(-12deg) scale(.8);opacity:0}12%{opacity:.72}75%{opacity:.55}100%{transform:translateY(-255px) rotate(16deg) scale(1.15);opacity:0}}
     @media(max-width:620px){
       .page{width:min(100% - 22px,900px)}.hero{padding:38px 16px 34px;border-radius:27px}
       .avatar-wrap{width:154px;height:154px}.social-grid{grid-template-columns:repeat(2,1fr)}
@@ -106,6 +118,10 @@
     <header class="topbar"><div class="brand">CHIYORIA</div><small>OFFICIAL PROFILE PAGE</small></header>
     <main>
       <section class="hero" id="profile">
+        <div class="hero-decor" aria-hidden="true">
+          <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
+          <span class="float-heart h1">♡</span><span class="float-heart h2">♥</span>
+        </div>
         <div class="ribbon">WELCOME TO MY PAGE</div>
         <div class="avatar-wrap"><img class="avatar" src="profile-photo.jpeg" alt="ちよりあのプロフィール写真"></div>
         <h1 id="name"></h1><p class="name-en">CHIYORIA</p>
