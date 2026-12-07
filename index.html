@@ -61,6 +61,22 @@
     .schedule-meta{color:#80695a;font-size:.86rem}.schedule-extra{margin-top:7px;color:#80695a;font-size:.82rem}.schedule-link{padding:7px 13px;border-radius:999px;background:#fff0df}
     .schedule-link{display:inline-block;margin-top:8px;color:var(--orange-deep);font-size:.82rem;font-weight:800}
     .empty-schedule{text-align:center;padding:20px 12px;color:var(--muted)}
+    .fortune-card{position:relative;overflow:hidden;text-align:center;padding:24px 18px;border:1px solid #f2d8bd;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#fff5e9 55%,#fff0e9 100%);box-shadow:0 9px 26px rgba(155,93,42,.08)}
+    .fortune-card:before,.fortune-card:after{content:"✦";position:absolute;color:#f2bd78;opacity:.7;font-size:1.35rem;animation:twinkle 3s ease-in-out infinite}
+    .fortune-card:before{top:15px;left:18px}.fortune-card:after{right:18px;bottom:16px;animation-delay:1.2s}
+    .fortune-lead{margin:0 0 7px;color:#bd8968;font-size:.78rem;font-weight:800;letter-spacing:.16em}
+    .fortune-intro{margin:0 auto 17px;color:#80695a;font-size:.88rem}
+    .fortune-button{appearance:none;border:0;border-radius:999px;padding:13px 27px;background:linear-gradient(135deg,#f7a34f,#ed7e2c);color:#fff;font:inherit;font-weight:900;letter-spacing:.04em;box-shadow:0 6px 15px rgba(217,107,32,.22);cursor:pointer;transition:transform .18s ease,filter .18s ease}
+    .fortune-button:hover{transform:translateY(-2px);filter:brightness(1.04)}.fortune-button:active{transform:scale(.97)}
+    .fortune-result{display:none;margin:20px auto 0;max-width:520px;padding:19px 16px;border:1px dashed #efc49b;border-radius:20px;background:rgba(255,255,255,.82)}
+    .fortune-result.show{display:block;animation:fortunePop .38s ease both}
+    .fortune-result-label{margin:0;color:#c58b65;font-size:.72rem;font-weight:900;letter-spacing:.16em}
+    .fortune-name{margin:5px 0 8px;color:var(--orange-deep);font-size:clamp(1.65rem,6vw,2.15rem);font-weight:1000;line-height:1.35}
+    .fortune-message{margin:0 auto 15px;font-size:.9rem;color:#705849}
+    .fortune-detail{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:#fff7ef;text-align:left;font-size:.86rem}
+    .fortune-detail strong{color:var(--orange-deep)}
+    .fortune-footnote{margin:13px 0 0;color:#ad9585;font-size:.7rem}
+    @keyframes fortunePop{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .video-card{display:block;overflow:hidden;text-decoration:none;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:0 7px 18px rgba(155,93,42,.06);transition:transform .2s ease}
     .video-card:hover{transform:translateY(-3px)}
@@ -104,6 +120,23 @@
       <section class="section" id="schedule">
         <div class="section-head"><span class="en">SEE YOU AT LIVE!</span><h2>NEXT LIVE / 出演予定</h2></div>
         <div class="card"><div class="schedule-list" id="schedule-list"></div></div>
+      </section>
+
+      <section class="section" id="fortune">
+        <div class="section-head"><span class="en">TODAY'S GOOD LUCK</span><h2>今日のちよりあ占い 🔮</h2></div>
+        <div class="fortune-card">
+          <p class="fortune-lead">＼ 全肯定オレンジ占い ／</p>
+          <p class="fortune-intro">あなたの今日の運勢を、ちよりあが勝手に占います。<br>どんな結果でも、とにかく最高です。</p>
+          <button class="fortune-button" id="fortune-button" type="button">今日の運勢を占う！ 🧡</button>
+          <div class="fortune-result" id="fortune-result" aria-live="polite" aria-atomic="true">
+            <p class="fortune-result-label">TODAY'S FORTUNE</p>
+            <div class="fortune-name" id="fortune-name"></div>
+            <p class="fortune-message" id="fortune-message"></p>
+            <div class="fortune-detail"><strong>🎁 ラッキーアイテム：</strong><span id="fortune-item"></span></div>
+            <div class="fortune-detail"><strong>🧡 ちよりあからのひとこと：</strong><span id="fortune-quote"></span></div>
+          </div>
+          <p class="fortune-footnote">※この占いは全肯定と勢いでできています。悪い結果は出ません。</p>
+        </div>
       </section>
 
       <section class="section" id="pickup">
@@ -169,6 +202,57 @@
         ${item.note ? `<div class="schedule-extra">${escapeHTML(item.note)}</div>` : ""}
         ${item.url ? `<a class="schedule-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">チケット・詳細はこちら ↗</a>` : ""}
       </article>`).join("") : `<div class="empty-schedule">次の出演情報は決まり次第お知らせします♡<br><small>最新情報はXをチェックしてね！</small></div>`;
+
+    const fortuneResults = [
+      { name: "大吉", message: "今日は何をしてもいい感じ！自信を持って進んでよし！" },
+      { name: "大大吉", message: "大吉のさらに上。つまり、かなりすごい日です。" },
+      { name: "とっても吉", message: "とってもいい日！理由はあとからついてきます。" },
+      { name: "超超超大吉", message: "幸運が渋滞しています。受け取る準備だけしておいて！" },
+      { name: "はねる吉", message: "うまくいくかどうかより、まずは元気にはねていこう！" },
+      { name: "もはや優勝", message: "今日のあなたは存在しているだけで優勝です。" },
+      { name: "幸運大爆発", message: "いいことがありそう！なくても今日は自分を褒めて大正解！" },
+      { name: "ちよりあ公認・最高の日", message: "全肯定オレンジ担当が認定しました。今日は最高です！" },
+      { name: "100点満点中120点", message: "採点基準を超えました。もう文句なしの満点です！" }
+    ];
+    const fortuneItems = [
+      ["コイキング", "今日ははねる精神で！"],
+      ["サラダ油", "なんか知らんけど縁起がいい。"],
+      ["オレンジ色のもの", "ちよりあ補給で運気も補給！"],
+      ["チェキ", "今日のいい顔を残しておこう！"],
+      ["じゃじゃ麺", "岩手パワーをチャージ！"],
+      ["片方だけの靴下", "もう片方にも幸運が訪れる予感。"],
+      ["ティッシュ", "備えあれば幸運あり。"],
+      ["うちわ", "いい風を自分に送っていこう！"],
+      ["ネギ", "持っていたらかなり強い。理由は不明。"],
+      ["プリン", "ごきげんを大切にする日！"],
+      ["オレンジペンライト", "見つけたらちよりあが喜びます🧡"],
+      ["リボン", "今日はかわいさまで味方につけた！"]
+    ];
+    const fortuneQuotes = [
+      "今日も生きててえらい！！！",
+      "あなたの存在がすでに大吉です。",
+      "何をしても褒められるべき日です。",
+      "今日は自分に甘くしてよし！",
+      "ちよりあが勝手に幸運を保証します。",
+      "大丈夫、なんとかなります。知らんけど！",
+      "今日のあなた、かなり仕上がってます。",
+      "もう十分頑張ってるので優勝です。",
+      "あなたなら大丈夫！根拠はちよりあです！",
+      "水分補給も忘れずに、今日もえらい！"
+    ];
+    const pickRandom = list => list[Math.floor(Math.random() * list.length)];
+    $("fortune-button").addEventListener("click", () => {
+      const result = pickRandom(fortuneResults);
+      const item = pickRandom(fortuneItems);
+      $("fortune-name").textContent = result.name + "！！";
+      $("fortune-message").textContent = result.message;
+      $("fortune-item").textContent = item[0] + " — " + item[1];
+      $("fortune-quote").textContent = pickRandom(fortuneQuotes);
+      const panel = $("fortune-result");
+      panel.classList.remove("show");
+      void panel.offsetWidth;
+      panel.classList.add("show");
+    });
 
     const pickup = data.pickupPostUrl;
     $("pickup-embed").innerHTML = pickup ? `<blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="${escapeHTML(pickup)}">投稿をXで見る</a></blockquote>` : `<p class="post-note">紹介投稿は準備中です。</p>`;
