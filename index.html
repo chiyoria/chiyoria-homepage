@@ -252,73 +252,6 @@
         ${item.url ? `<a class="schedule-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">チケット・詳細はこちら ↗</a>` : ""}
       </article>`).join("") : `<div class="empty-schedule">次の出演情報は決まり次第お知らせします♡<br><small>最新情報はXをチェックしてね！</small></div>`;
 
-    const fortuneResults = [
-      { name: "大吉", message: "今日は何をしてもいい感じ！自信を持って進んでよし！" },
-      { name: "大大吉", message: "大吉のさらに上。つまり、かなりすごい日です。" },
-      { name: "とっても吉", message: "とってもいい日！理由はあとからついてきます。" },
-      { name: "超超超大吉", message: "幸運が渋滞しています。受け取る準備だけしておいて！" },
-      { name: "はねる吉", message: "うまくいくかどうかより、まずは元気にはねていこう！" },
-      { name: "もはや優勝", message: "今日のあなたは存在しているだけで優勝です。" },
-      { name: "幸運大爆発", message: "いいことがありそう！なくても今日は自分を褒めて大正解！" },
-      { name: "ちよりあ公認・最高の日", message: "全肯定オレンジ担当が認定しました。今日は最高です！" },
-      { name: "100点満点中120点", message: "採点基準を超えました。もう文句なしの満点です！" }
-    ];
-    const fortuneItems = [
-      ["コイキング", "今日ははねる精神で！"],
-      ["サラダ油", "なんか知らんけど縁起がいい。"],
-      ["オレンジ色のもの", "ちよりあ補給で運気も補給！"],
-      ["チェキ", "今日のいい顔を残しておこう！"],
-      ["じゃじゃ麺", "岩手パワーをチャージ！"],
-      ["片方だけの靴下", "もう片方にも幸運が訪れる予感。"],
-      ["ティッシュ", "備えあれば幸運あり。"],
-      ["うちわ", "いい風を自分に送っていこう！"],
-      ["ネギ", "持っていたらかなり強い。理由は不明。"],
-      ["プリン", "ごきげんを大切にする日！"],
-      ["オレンジペンライト", "見つけたらちよりあが喜びます🧡"],
-      ["リボン", "今日はかわいさまで味方につけた！"]
-    ];
-    const fortuneQuotes = [
-      "今日も生きててえらい！！！",
-      "あなたの存在がすでに大吉です。",
-      "何をしても褒められるべき日です。",
-      "今日は自分に甘くしてよし！",
-      "ちよりあが勝手に幸運を保証します。",
-      "大丈夫、なんとかなります。知らんけど！",
-      "今日のあなた、かなり仕上がってます。",
-      "もう十分頑張ってるので優勝です。",
-      "あなたなら大丈夫！根拠はちよりあです！",
-      "水分補給も忘れずに、今日もえらい！"
-    ];
-    const pickRandom = list => list[Math.floor(Math.random() * list.length)];
-    $("fortune-button").addEventListener("click", () => {
-      secretState.fortuneTotal += 1;
-      const cycleCount = ((secretState.fortuneTotal - 1) % 10) + 1;
-      const result = pickRandom(fortuneResults);
-      const item = pickRandom(fortuneItems);
-      let fortuneName = result.name;
-      let fortuneMessage = result.message;
-      if (cycleCount === 3) showSecretToast("おっ！3回目の占い！！<br>ちよりあ占いを楽しんでくれてありがとう🧡");
-      if (cycleCount === 5) showSecretToast("5回目！！なかなかの占い好きですね！？🤣<br>今日ももちろん大吉です！！");
-      if (cycleCount === 10) {
-        fortuneName = "超超超大吉";
-        fortuneMessage = "10回目の占い記念！！ちよりあから特別な大吉を授けます！！あなたは最高！！！";
-        showSecretToast("えええ！！10回も占ってくれたの！？！？<br><strong>ちよりあ、感激です！！！！🧡</strong>");
-      }
-      $("fortune-name").textContent = fortuneName + "！！";
-      $("fortune-message").textContent = fortuneMessage;
-      $("fortune-item").textContent = item[0] + " — " + item[1];
-      $("fortune-quote").textContent = pickRandom(fortuneQuotes);
-      $("fortune-count-note").textContent = `占い回数：${secretState.fortuneTotal}回目（今回のセット ${cycleCount} / 10）`;
-      const panel = $("fortune-result");
-      panel.classList.remove("show");
-      void panel.offsetWidth;
-      panel.classList.add("show");
-      saveSecretState();
-      checkComplete();
-    });
-    $("fortune-count-note").textContent = secretState.fortuneTotal ? `占い回数：${secretState.fortuneTotal}回目（次は ${(secretState.fortuneTotal % 10) + 1} / 10）` : "";
-
-
     // ===== ちよりあ秘密機能（localStorageに達成状況を保存） =====
     const secretStorageKey = "chiyoriaHomepageSecrets_v1";
     const defaultSecretState = { hearts: [], fortuneTotal: 0, footerFound: false, completeShown: false };
@@ -391,6 +324,75 @@
       showSecretToast("最後まで見てくれたの！？！？！？<br>暇なの！？ありがとう！！！！🤣🧡");
       checkComplete();
     });
+
+    const fortuneResults = [
+      { name: "大吉", message: "今日は何をしてもいい感じ！自信を持って進んでよし！" },
+      { name: "大大吉", message: "大吉のさらに上。つまり、かなりすごい日です。" },
+      { name: "とっても吉", message: "とってもいい日！理由はあとからついてきます。" },
+      { name: "超超超大吉", message: "幸運が渋滞しています。受け取る準備だけしておいて！" },
+      { name: "はねる吉", message: "うまくいくかどうかより、まずは元気にはねていこう！" },
+      { name: "もはや優勝", message: "今日のあなたは存在しているだけで優勝です。" },
+      { name: "幸運大爆発", message: "いいことがありそう！なくても今日は自分を褒めて大正解！" },
+      { name: "ちよりあ公認・最高の日", message: "全肯定オレンジ担当が認定しました。今日は最高です！" },
+      { name: "100点満点中120点", message: "採点基準を超えました。もう文句なしの満点です！" }
+    ];
+    const fortuneItems = [
+      ["コイキング", "今日ははねる精神で！"],
+      ["サラダ油", "なんか知らんけど縁起がいい。"],
+      ["オレンジ色のもの", "ちよりあ補給で運気も補給！"],
+      ["チェキ", "今日のいい顔を残しておこう！"],
+      ["じゃじゃ麺", "岩手パワーをチャージ！"],
+      ["片方だけの靴下", "もう片方にも幸運が訪れる予感。"],
+      ["ティッシュ", "備えあれば幸運あり。"],
+      ["うちわ", "いい風を自分に送っていこう！"],
+      ["ネギ", "持っていたらかなり強い。理由は不明。"],
+      ["プリン", "ごきげんを大切にする日！"],
+      ["オレンジペンライト", "見つけたらちよりあが喜びます🧡"],
+      ["リボン", "今日はかわいさまで味方につけた！"]
+    ];
+    const fortuneQuotes = [
+      "今日も生きててえらい！！！",
+      "あなたの存在がすでに大吉です。",
+      "何をしても褒められるべき日です。",
+      "今日は自分に甘くしてよし！",
+      "ちよりあが勝手に幸運を保証します。",
+      "大丈夫、なんとかなります。知らんけど！",
+      "今日のあなた、かなり仕上がってます。",
+      "もう十分頑張ってるので優勝です。",
+      "あなたなら大丈夫！根拠はちよりあです！",
+      "水分補給も忘れずに、今日もえらい！"
+    ];
+    const pickRandom = list => list[Math.floor(Math.random() * list.length)];
+    $("fortune-button").addEventListener("click", () => {
+      secretState.fortuneTotal += 1;
+      const cycleCount = ((secretState.fortuneTotal - 1) % 10) + 1;
+      const result = pickRandom(fortuneResults);
+      const item = pickRandom(fortuneItems);
+      let fortuneName = result.name;
+      let fortuneMessage = result.message;
+      if (cycleCount === 3) showSecretToast("おっ！3回目の占い！！<br>ちよりあ占いを楽しんでくれてありがとう🧡");
+      if (cycleCount === 5) showSecretToast("5回目！！なかなかの占い好きですね！？🤣<br>今日ももちろん大吉です！！");
+      if (cycleCount === 10) {
+        fortuneName = "超超超大吉";
+        fortuneMessage = "10回目の占い記念！！ちよりあから特別な大吉を授けます！！あなたは最高！！！";
+        showSecretToast("えええ！！10回も占ってくれたの！？！？<br><strong>ちよりあ、感激です！！！！🧡</strong>");
+      }
+      $("fortune-name").textContent = fortuneName + "！！";
+      $("fortune-message").textContent = fortuneMessage;
+      $("fortune-item").textContent = item[0] + " — " + item[1];
+      $("fortune-quote").textContent = pickRandom(fortuneQuotes);
+      $("fortune-count-note").textContent = `占い回数：${secretState.fortuneTotal}回目（今回のセット ${cycleCount} / 10）`;
+      const panel = $("fortune-result");
+      panel.classList.remove("show");
+      void panel.offsetWidth;
+      panel.classList.add("show");
+      saveSecretState();
+      checkComplete();
+    });
+    $("fortune-count-note").textContent = secretState.fortuneTotal ? `占い回数：${secretState.fortuneTotal}回目（次は ${(secretState.fortuneTotal % 10) + 1} / 10）` : "";
+
+
+
 
     const pickup = data.pickupPostUrl;
     $("pickup-embed").innerHTML = pickup ? `<blockquote class="twitter-tweet" data-dnt="true" data-theme="light"><a href="${escapeHTML(pickup)}">投稿をXで見る</a></blockquote>` : `<p class="post-note">紹介投稿は準備中です。</p>`;
