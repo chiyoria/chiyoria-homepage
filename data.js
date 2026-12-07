@@ -32,7 +32,7 @@ window.siteData = {
       time: "OPEN 20:00 ／ START 20:30",
       venue: "盛岡Be One Box",
       price: "1,600円（1ドリンク付き）",
-      note: "ご予約はDMまたはTIGETにて受付中❣",
+      note: "ご予約は各種SNSのDMまたはTIGETにて受付中❣",
       url: "https://tiget.net/events/539508"
     }
   ],
