@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff4e9">
+  <script defer src="https://events.vercount.one/js"></script>
   <meta name="description" content="岩手のご当地アイドルグループ「じゃじゃめんこ」オレンジ担当、ちよりあのプロフィール・SNSまとめ。">
   <title>CHIYORIA | ちよりあ</title>
   <style>
@@ -102,6 +103,8 @@
     .youtube-card{max-width:520px;margin:0 auto}
     footer{text-align:center;padding:35px 0 28px;color:#ad9585;font-size:.72rem;letter-spacing:.08em}
     .footer-heart{color:var(--orange)}
+    .visitor-counter{max-width:560px;margin:0 auto 22px;padding:14px 16px;border:1px dashed #efc49b;border-radius:18px;background:rgba(255,255,255,.78);color:#80695a;font-size:.86rem;line-height:1.8;letter-spacing:.02em}
+    .visitor-counter strong{display:inline-block;margin:0 3px;color:var(--orange-deep);font-size:1.35rem;font-weight:1000;letter-spacing:.04em}
     @keyframes twinkle{0%,100%{transform:scale(.85) rotate(0);opacity:.55}50%{transform:scale(1.18) rotate(18deg);opacity:1}}
     @keyframes ribbonSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
     @keyframes heartFloat{0%{transform:translateY(0) rotate(-12deg) scale(.8);opacity:0}12%{opacity:.72}75%{opacity:.55}100%{transform:translateY(-255px) rotate(16deg) scale(1.15);opacity:0}}
@@ -181,7 +184,9 @@
         <div class="video-grid youtube-card" id="youtube-grid"></div>
       </section>
     </main>
-    <footer><div>THANK YOU FOR VISITING!</div><div>MADE WITH <span class="footer-heart">♥</span> FOR CHIYORIA</div>
+    <footer>
+      <div class="visitor-counter">おめでとうございます！！あなたは記念すべき <strong id="vercount_value_site_uv">...</strong> 人目の訪問者です！！🎉</div>
+      <div>THANK YOU FOR VISITING!</div><div>MADE WITH <span class="footer-heart">♥</span> FOR CHIYORIA</div>
       <div style="margin-top:12px" id="footer-sns"></div>
     </footer>
   </div>
