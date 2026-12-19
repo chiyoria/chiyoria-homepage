@@ -27,13 +27,11 @@ window.siteData = {
   // url にはイベント告知のX投稿などを入れます。未定の項目は空欄でもOK。
   schedule: [
     {
-      date: "2026年12月18日（金）",
-      event: "じゃじゃ☆Night vol.9",
+      date: "2027年2月12日（金）",
+      event: "じゃじゃ☆Night vol.10",
       time: "OPEN 20:00 ／ START 20:30",
       venue: "盛岡Be One Box",
-      price: "1,600円（1ドリンク付き）",
-      note: "ご予約は各種SNSのDMまたはTIGETにて受付中❣",
-      url: "https://tiget.net/events/539508"
+      price: "1,600円（1ドリンク付き）"
     }
   ],
 
