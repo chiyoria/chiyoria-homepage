@@ -27,11 +27,22 @@ window.siteData = {
   // url にはイベント告知のX投稿などを入れます。未定の項目は空欄でもOK。
   schedule: [
     {
+      date: "2027年1月23日（土）",
+      event: "詳細は後日お知らせ"
+    },
+    {
       date: "2027年2月12日（金）",
       event: "じゃじゃ☆Night vol.10",
       time: "OPEN 20:00 ／ START 20:30",
       venue: "盛岡Be One Box",
       price: "1,600円（1ドリンク付き）"
+    },
+    {
+      date: "2027年2月22日（月）",
+      event: "FU×RYU – Stray Cats – at DRAGON CAFE",
+      time: "20:00〜25:30",
+      venue: "DRAGON CAFE（盛岡）",
+      price: "2,000円（1ドリンク付き）"
     }
   ],
 
